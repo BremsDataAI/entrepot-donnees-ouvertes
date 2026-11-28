@@ -2,12 +2,25 @@ version: 2
 models:
   - name: stg_pam__prix
     description: "Un prix d'un produit sur un marché pour un mois."
+    config: 
+      contract:
+        enforced: true
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [date_releve, marche, produit, unite, type_prix]
     columns:
       - name: date_releve
+        description: "Date du relevé"
+        data_type: date
         data_tests: [not_null]
       - name: prix
+        description: "Prix dans la devise de la ligne, pour une unité. Non additif : moyenne, jamais somme"
+        data_type: double
         data_tests: [not_null]
       - name: type_prix
+        description: "Retail (détail) ou Wholesale (gros)"
+        data_type: varchar
         data_tests: 
           - accepted_values:
               arguments:
