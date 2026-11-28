@@ -2,13 +2,54 @@ version: 2
 models:
   - name: stg_pam__prix
     description: "Un prix d'un produit sur un marché pour un mois."
+    config: 
+      contract:
+        enforced: true
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [date_releve, marche, produit, unite, type_prix]
     columns:
       - name: date_releve
+        description: "Date du relevé"
+        data_type: date
         data_tests: [not_null]
       - name: prix
+        description: "Prix dans la devise de la ligne, pour une unité. Non additif : moyenne, jamais somme"
+        data_type: double
         data_tests: [not_null]
       - name: type_prix
+        description: "Retail (détail) ou Wholesale (gros)"
+        data_type: varchar
         data_tests: 
           - accepted_values:
               arguments:
                 values: ['Retail', 'Wholesale']
+      - name: region
+        description: "Région administrative du marché"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: departement
+        description: "Département administratif du marché"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: marche
+        description: "Nom du marché où le prix a été relevé"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: categorie
+        description: "Catégorie du produit"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: produit
+        description: "Produit alimentaire concerné par le relevé"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: unite
+        description: "Unité de mesure utilisée pour exprimer le prix"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: devise
+        description: "Devise dans laquelle le prix est exprimé"
+        data_type: varchar
+        data_tests: [not_null]
