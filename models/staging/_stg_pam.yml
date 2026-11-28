@@ -25,3 +25,31 @@ models:
           - accepted_values:
               arguments:
                 values: ['Retail', 'Wholesale']
+      - name: region
+        description: "Région administrative du marché"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: departement
+        description: "Département administratif du marché"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: marche
+        description: "Nom du marché où le prix a été relevé"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: categorie
+        description: "Catégorie du produit"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: produit
+        description: "Produit alimentaire concerné par le relevé"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: unite
+        description: "Unité de mesure utilisée pour exprimer le prix"
+        data_type: varchar
+        data_tests: [not_null]
+      - name: devise
+        description: "Devise dans laquelle le prix est exprimé"
+        data_type: varchar
+        data_tests: [not_null]
