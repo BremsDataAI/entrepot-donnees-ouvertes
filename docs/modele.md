@@ -136,7 +136,6 @@ erDiagram
 
     FCT_INDICE {
         int date_key FK
-        int unit_key FK
         float valeur
     }
 ```
