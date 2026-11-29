@@ -4,6 +4,7 @@ WITH source AS (
 
 renomme AS (
   SELECT 
+    charge_le                                AS charge_le
     indicateurs                              AS indice,
     Unit                                     AS unite,
     cast(

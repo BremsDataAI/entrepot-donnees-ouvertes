@@ -5,6 +5,7 @@ WITH source AS (
 
 renomme AS (
   SELECT
+    charge_le             AS charge_le
     cast(date as date)    AS date_releve,
     admin1                AS region,
     admin2                AS departement,
