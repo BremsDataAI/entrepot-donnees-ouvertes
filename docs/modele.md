@@ -187,29 +187,32 @@ Il présente la table de faits centrale et les dimensions qui permettent d'analy
 ```mermaid
 
 erDiagram
-    DIM_DATE ||--o{ FCT_INDICE : "correspond a"
-    DIM_UNIT ||--o{ FCT_INDICE : "est exprime dans"
-    DIM_INDICATEUR ||--o{ FCT_INDICE : "identifie"
+    DIM_DATE ||--o{ FCT_INFLATION : "correspond a"
+    DIM_INDICATEUR ||--o{ FCT_INFLATION : "identifie"
+    DIM_COUNTRY ||--o{ FCT_INFLATION : "appartient a"
 
     DIM_DATE {
         int date_key PK
         date date
-    }
-
-    DIM_UNIT {
-        int unit_key PK
-        string unite
+        int annee
     }
 
     DIM_INDICATEUR {
         int indicateur_key PK
-        string indicateur
+        string indicateur_name
+        string indicateur_code
     }
 
-    FCT_INDICE {
+    DIM_COUNTRY {
+        int country_key PK
+        string country_name
+        string country_code
+    }
+
+    FCT_INFLATION {
         int date_key FK
-        int unit_key FK
         int indicateur_key FK
+        int country_key FK
         float valeur
     }
 ```
