@@ -66,7 +66,11 @@ erDiagram
 
     DIM_DATE {
         int date_key PK
-        date date
+        date    date
+        string  mois
+        int     annee
+        int     num_mois
+        string  soudure   
     }
 
     FCT_PRIX {
@@ -95,7 +99,7 @@ La mesure est la valeur de l'indice des prix calculé pour les produits alimenta
 ## 2. Déclarer le grain
 ---
 Le grain dit exactement ce qu'est une ligne de la table de fait. 
-Nous définissons le grain ici comme : la valeur de l'indice des produits alimentaires, dans une unité, sur un mois. 
+Nous définissons le grain ici comme : la valeur de l'indice des produits alimentaires sur un mois. 
 
 La requête SQL permettant de vérifier que le grain choisi est correct, donc qu'il n'y a pas de doublons et pas de mélange de plusieurs grains est la suivante : 
 ```sql
@@ -150,7 +154,7 @@ La mesure est la valeur d'un indicateur.
 ## 2. Déclarer le grain
 ---
 Le grain dit exactement ce que représente une ligne.
-Nous définissons le grain ici comme : la valeur d'un indicateur pour un pays, sur une année.
+Nous définissons le grain ici comme : la valeur du taux d'inflation des prix à la consommation pour un pays, sur une année.
 
 La requête SQL permettant de vérifier que le grain choisi est correct, c'est-à-dire qu'il n'y a pas de doublon ou que plusieurs grains n'ont pas été mélangés est la suivante : 
 ```sql
