@@ -10,6 +10,10 @@ models:
           arguments:
             combination_of_columns: [date_releve, marche, produit, unite, type_prix]
     columns:
+      - name: charge_le
+        description: "Date du dernier chargement des données, la fréquence de rafraichissement doit être mensuelle"
+        data_type: timestamp
+        data_tests: [not_null]
       - name: date_releve
         description: "Date du relevé"
         data_type: date
