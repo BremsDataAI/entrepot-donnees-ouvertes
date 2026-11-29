@@ -5,9 +5,21 @@ sources:
     tables:
       - name: pam_prix
         description: "Prix des marchés du PAM, fichier HDX, chargé tel quel."
-        
+        loaded_at_field: charge_le
+        freshness:
+          warn_after: {count: 35, period: day}
+          error_after: {count: 70, period: day}
+
       - name: wb_cpi_annual
         description: "Inflation annuelle des prix à la consommation, chargé tel quel"
-
+        loaded_at_field: charge_le
+        freshness:
+          warn_after: {count: 400, period: day}  # annuel, tolérance large
+          error_after: {count: 800, period: day}
+          
       - name: ansd_ihpc
         description: "Indice harmonisé des prix à la consommation (produits alimentaires), chargé tel quel"
+        loaded_at_field: charge_le
+        freshness:
+          warn_after: {count: 45, period: day}  # mensuel, mais pas critique
+          error_after: {count: 90, period: day}
