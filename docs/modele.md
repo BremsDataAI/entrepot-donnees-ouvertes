@@ -66,7 +66,11 @@ erDiagram
 
     DIM_DATE {
         int date_key PK
-        date date
+        date    date
+        string  mois
+        int     annee
+        int     num_mois
+        string  soudure   
     }
 
     FCT_PRIX {
@@ -95,7 +99,7 @@ La mesure est la valeur de l'indice des prix calculé pour les produits alimenta
 ## 2. Déclarer le grain
 ---
 Le grain dit exactement ce qu'est une ligne de la table de fait. 
-Nous définissons le grain ici comme : la valeur de l'indice des produits alimentaires, dans une unité, sur un mois. 
+Nous définissons le grain ici comme : la valeur de l'indice des produits alimentaires sur un mois. 
 
 La requête SQL permettant de vérifier que le grain choisi est correct, donc qu'il n'y a pas de doublons et pas de mélange de plusieurs grains est la suivante : 
 ```sql
@@ -112,7 +116,6 @@ Cette partie concerne l'identification des tables de faits, des tables de dimens
 - Identification des faits
   * fct_indice (la valeur de l'indice des produits alimentaires) : Value
 - Identification des dimensions
-  * dim_unit (unite) : Unit
   * dim_date (date) : Date
 
 ### 4. Modélisation dimensionnelle
@@ -123,7 +126,6 @@ Il présente la table de faits centrale et les dimensions qui permettent d'analy
 
 erDiagram
     DIM_DATE ||--o{ FCT_INDICE : "correspond a"
-    DIM_UNIT ||--o{ FCT_INDICE : "est exprime dans"
 
     DIM_DATE {
         int date_key PK
@@ -132,14 +134,8 @@ erDiagram
         int mois
     }
 
-    DIM_UNIT {
-        int unit_key PK
-        string unite
-    }
-
     FCT_INDICE {
         int date_key FK
-        int unit_key FK
         float valeur
     }
 ```
@@ -157,7 +153,7 @@ La mesure est la valeur d'un indicateur.
 ## 2. Déclarer le grain
 ---
 Le grain dit exactement ce que représente une ligne.
-Nous définissons le grain ici comme : la valeur d'un indicateur pour un pays, sur une année.
+Nous définissons le grain ici comme : la valeur du taux d'inflation des prix à la consommation pour un pays, sur une année.
 
 La requête SQL permettant de vérifier que le grain choisi est correct, c'est-à-dire qu'il n'y a pas de doublon ou que plusieurs grains n'ont pas été mélangés est la suivante : 
 ```sql
@@ -187,29 +183,32 @@ Il présente la table de faits centrale et les dimensions qui permettent d'analy
 ```mermaid
 
 erDiagram
-    DIM_DATE ||--o{ FCT_INDICE : "correspond a"
-    DIM_UNIT ||--o{ FCT_INDICE : "est exprime dans"
-    DIM_INDICATEUR ||--o{ FCT_INDICE : "identifie"
+    DIM_DATE ||--o{ FCT_INFLATION : "correspond a"
+    DIM_INDICATEUR ||--o{ FCT_INFLATION : "identifie"
+    DIM_COUNTRY ||--o{ FCT_INFLATION : "appartient a"
 
     DIM_DATE {
         int date_key PK
         date date
-    }
-
-    DIM_UNIT {
-        int unit_key PK
-        string unite
+        int annee
     }
 
     DIM_INDICATEUR {
         int indicateur_key PK
-        string indicateur
+        string indicateur_name
+        string indicateur_code
     }
 
-    FCT_INDICE {
+    DIM_COUNTRY {
+        int country_key PK
+        string country_name
+        string country_code
+    }
+
+    FCT_INFLATION {
         int date_key FK
-        int unit_key FK
         int indicateur_key FK
+        int country_key FK
         float valeur
     }
 ```
