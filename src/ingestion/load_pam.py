@@ -31,7 +31,8 @@ con.execute("CREATE SCHEMA IF NOT EXISTS raw")
 con.execute(
     """
     CREATE OR REPLACE TABLE raw.pam_prix AS
-    SELECT *
+    SELECT *,
+    CURRENT_TIMESTAMP AS charge_le
     FROM read_csv(?, all_varchar = true, header = true)
     WHERE date NOT LIKE '#%'
     """,

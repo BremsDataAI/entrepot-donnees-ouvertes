@@ -70,7 +70,7 @@ con = duckdb.connect(str(root / "entrepot.duckdb"))
 con.execute("CREATE SCHEMA IF NOT EXISTS raw")
 con.execute(
     "CREATE OR REPLACE TABLE raw.ansd_ihpc AS "
-    "SELECT * FROM read_csv(?, all_varchar = true, header = true)",
+    "SELECT *, CURRENT_TIMESTAMP AS charge_le FROM read_csv(?, all_varchar = true, header = true)",
     [str(csv_path)],
 )
 con.close()

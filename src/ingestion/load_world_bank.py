@@ -40,7 +40,8 @@ con.execute("CREATE SCHEMA IF NOT EXISTS raw")
 con.execute(
     """
     CREATE OR REPLACE TABLE raw.wb_cpi_annual AS
-    SELECT *
+    SELECT *, 
+    CURRENT_TIMESTAMP AS charge_le
     FROM read_csv(
         ?,
         skip = 4,
