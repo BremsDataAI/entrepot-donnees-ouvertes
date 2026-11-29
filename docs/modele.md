@@ -112,7 +112,6 @@ Cette partie concerne l'identification des tables de faits, des tables de dimens
 - Identification des faits
   * fct_indice (la valeur de l'indice des produits alimentaires) : Value
 - Identification des dimensions
-  * dim_unit (unite) : Unit
   * dim_date (date) : Date
 
 ### 4. Modélisation dimensionnelle
@@ -123,18 +122,12 @@ Il présente la table de faits centrale et les dimensions qui permettent d'analy
 
 erDiagram
     DIM_DATE ||--o{ FCT_INDICE : "correspond a"
-    DIM_UNIT ||--o{ FCT_INDICE : "est exprime dans"
 
     DIM_DATE {
         int date_key PK
         date date
         int annee
         int mois
-    }
-
-    DIM_UNIT {
-        int unit_key PK
-        string unite
     }
 
     FCT_INDICE {
