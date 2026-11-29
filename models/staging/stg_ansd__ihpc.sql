@@ -6,7 +6,6 @@ renomme AS (
   SELECT 
     charge_le                                AS charge_le
     indicateurs                              AS indice,
-    Unit                                     AS unite,
     cast(
         strptime(replace("Date", 'M', '-'), '%Y-%m')
         AS date
