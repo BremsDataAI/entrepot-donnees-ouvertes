@@ -10,6 +10,10 @@ models:
           arguments:
             combination_of_columns: [date_releve, marche, produit, unite, type_prix]
     columns:
+      - name: date_key
+        description: "Clé de la dimension date (format YYYYMMDD, ex: 20250115)"
+        data_type: int
+        data_tests: [not_null]
       - name: charge_le
         description: "Date du dernier chargement des données, la fréquence de rafraichissement doit être mensuelle"
         data_type: timestamp
