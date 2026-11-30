@@ -20,7 +20,7 @@ Utilisée par les trois sources (PAM, ANSD, World Bank).
   - `soudure` : période de soudure (juin-septembre) ou hors_soudure
 
 
-  
+
 
 ## Analyse de la table des prix du PAM
 ---
@@ -233,3 +233,74 @@ erDiagram
         float valeur
     }
 ```
+
+
+
+
+## Synthèse du modèle en étoile
+---
+
+Cette section présente la vue globale du modèle dimensionnel, en montrant comment les trois sources de données (PAM, ANSD, Banque Mondiale) sont articulées autour de dimensions conformées partagées.
+
+Un modèle en étoile repose sur l'idée de dimensions conformées : des tables de dimension uniques qui servent de point d'entrée commun à plusieurs tables de faits. Dans notre cas, `dim_date` est la dimension conformed qui relie les trois sources. Cela permet d'interroger les prix alimentaires, les indices IHPC et les taux d'inflation dans une même requête, en les alignant temporellement.
+
+### Dimensions conformées
+
+Les dimensions conformées sont des tables de dimension uniques, utilisées par plusieurs sources :
+
+| Dimension | Description | Utilisée par |
+|-----------|-------------|--------------|
+| `dim_date` | Calendrier complet avec attributs temporels et saisonniers (soudure) | PAM, ANSD, WB |
+
+Les autres dimensions sont spécifiques à une source :
+
+| Dimension | Source | Description |
+|-----------|--------|-------------|
+| `dim_product` | PAM | Produits alimentaires |
+| `dim_market` | PAM | Marchés géographiques |
+| `dim_indicator` | WB | Indicateurs statistiques |
+| `dim_country` | WB | Pays |
+
+*Note : ANSD ne possède pas de dimension propre au-delà de `dim_date`, l'indice IHPC est mesuré au niveau national.*
+
+### Schéma unifié
+
+Le schéma ci-dessous représente la vue d'ensemble du modèle, avec les trois tables de faits connectées à `dim_date` :
+
+```mermaid
+erDiagram
+    DIM_DATE ||--o{ FCT_PRIX : "date du relevé"
+    DIM_DATE ||--o{ FCT_INDICE : "date de l'indice"
+    DIM_DATE ||--o{ FCT_INFLATION : "année de l'indicateur"
+
+    DIM_DATE {
+        int date_key PK
+        date date
+        int annee
+        string mois
+        int num_mois
+        string soudure
+    }
+
+    FCT_PRIX {
+        int product_key FK
+        int market_key FK
+        int date_key FK
+        float price
+        float usdprice
+        string priceflag
+        string pricetype
+        string currency
+    }
+
+    FCT_INDICE {
+        int date_key FK
+        float valeur
+    }
+
+    FCT_INFLATION {
+        int date_key FK
+        int indicateur_key FK
+        int country_key FK
+        float valeur
+    }
