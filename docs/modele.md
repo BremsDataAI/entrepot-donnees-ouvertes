@@ -1,6 +1,27 @@
 # Liste des modèles pour chaque source
 ---
 
+## Dimensions conformes
+
+Les dimensions conformes sont partagées entre plusieurs sources.
+Elles permettent de croiser les faits de différentes sources sur les mêmes attributs.
+
+### dim_date
+
+Utilisée par les trois sources (PAM, ANSD, World Bank).
+
+- **Grain** : une ligne par date (jour)
+- **Période couverte** : 2000-01-01 à 2026-12-31
+- **Attributs** :
+  - `date` (clé) : date au format YYYY-MM-DD
+  - `annee` : année (ex: 2024)
+  - `mois` : nom du mois (ex: janvier)
+  - `num_mois` : position du mois dans l'année (1 à 12)
+  - `soudure` : période de soudure (juin-septembre) ou hors_soudure
+
+
+  
+
 ## Analyse de la table des prix du PAM
 ---
 
