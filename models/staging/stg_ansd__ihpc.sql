@@ -4,7 +4,7 @@ WITH source AS (
 
 renomme AS (
   SELECT 
-    charge_le                                AS charge_le
+    charge_le                                AS charge_le,
     indicateurs                              AS indice,
     cast(
         strptime(replace("Date", 'M', '-'), '%Y-%m')
@@ -12,6 +12,14 @@ renomme AS (
     )                                        AS date,
     cast(Value AS double)                    AS valeur
    FROM source
+),
+
+avec_date AS (
+  SELECT
+    d.date_key,
+    r.*
+  FROM renomme r
+  JOIN {{ ref('dim_date') }} d ON r.date = d.date
 )
 
-SELECT * FROM renomme
+SELECT * FROM avec_date
