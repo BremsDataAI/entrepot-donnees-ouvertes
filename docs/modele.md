@@ -38,7 +38,7 @@ Nous définissons ici le grain comme : *le prix d'un produit, dans une unité, p
 
 La requête sql permettant de vérifier que le grain choisi est correct, c'est à dire qu'il ne contient pas de doublons et ne mélange pas plusieurs grain est la suivante : 
 ```sql
-SELECT price, commodity, unit, pricetype, market, date, count(*) AS n
+SELECT commodity, unit, pricetype, market, date, count(*) AS n
 FROM pam_prices
 GROUP BY all
 HAVING count(*) > 1;
@@ -124,7 +124,7 @@ Nous définissons le grain ici comme : la valeur de l'indice des produits alimen
 
 La requête SQL permettant de vérifier que le grain choisi est correct, donc qu'il n'y a pas de doublons et pas de mélange de plusieurs grains est la suivante : 
 ```sql
-SELECT indicateurs, Unit, Date, Value, count(*) AS N
+SELECT indicateurs, Unit, Date, count(*) AS N
 FROM ansd_ihpc
 GROUP BY all
 HAVING count(*) > 1
@@ -178,7 +178,7 @@ Nous définissons le grain ici comme : la valeur du taux d'inflation des prix à
 
 La requête SQL permettant de vérifier que le grain choisi est correct, c'est-à-dire qu'il n'y a pas de doublon ou que plusieurs grains n'ont pas été mélangés est la suivante : 
 ```sql
-SELECT "Country Name", "Indicator Name", Value, count(*) AS N
+SELECT "Country Name", "Indicator Name", count(*) AS N
 FROM wb_cpi_annual
 GROUP BY ALL
 HAVING count(*) > 1
