@@ -16,7 +16,7 @@ models:
         data_tests: [not_null]
       - name: charge_le
         description: "Date du dernier chargement des données, la fréquence de rafraichissement est annuelle"
-        data_type: timestamp
+        data_type: timestamptz
         data_tests: [not_null]
       - name: annee
         description: "Année de l'observation"

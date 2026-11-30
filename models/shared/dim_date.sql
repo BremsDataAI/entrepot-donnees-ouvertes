@@ -4,10 +4,10 @@ WITH dates AS (
 )
 
 SELECT
-  CAST(REPLACE(TO_VARCHAR(date, 'yyyyMMdd'), '-', '') AS INT) AS date_key,
+  CAST(REPLACE(strftime(date, '%Y%m%d'), '-', '') AS INTEGER) AS date_key,
   date,
   EXTRACT(YEAR FROM date) AS annee,
-  TO_VARCHAR(date, 'MMMM') AS mois,  -- nom complet en français
+  strftime(date, '%B') AS mois,
   EXTRACT(MONTH FROM date) AS num_mois,
   CASE WHEN EXTRACT(MONTH FROM date) BETWEEN 7 AND 10 THEN 'soudure'
        ELSE 'hors_soudure' END AS soudure
